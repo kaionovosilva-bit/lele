@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cherry Blossom Love - Unificado</title>
+<style>
+/* ==== Estilos do login ==== */
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+  position: relative;
+}
+.side-image {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  max-width: 280px;
+  text-align: center;
+}
+.side-image img {
+  width: 100%;
+  border-radius: 15px;
+  box-shadow: 0px 4px 12px rgba(0,0,0,0.2);
+}
+.caption {
+  margin-top: 8px;
+  font-size: 1em;
+  color: #444;
+  font-style: italic;
+}
+.left { left: 30px; }
+.right { right: 30px; }
+.login-container {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0px 4px 15px rgba(0,0,0,0.2);
+  text-align: center;
+  width: 300px;
+  z-index: 1;
+}
+h2 {
+  margin-bottom: 15px;
+  color: #d6336c;
+}
+input {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+button {
+  width: 100%;
+  padding: 10px;
+  background-color: #d6336c;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+button:hover {
+  background-color: #b02553;
+}
+.error {
+  color: red;
+  font-size: 0.9em;
+  margin-top: 5px;
+}
+@media (max-width: 900px) {
+  body {
+    flex-direction: column;
+    padding: 20px;
+  }
+  .side-image {
+    position: static;
+    transform: none;
+    max-width: 100%;
+    margin: 10px 0;
+  }
+  .login-container {
+    width: 100%;
+    max-width: 350px;
+    order: 2;
+  }
+  .left { order: 1; }
+  .right { order: 3; }
+}
+
+/* ==== Estilos do menu ==== */
+#menu-section {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #a8edea, #fed6e3);
+  margin: 0;
+  padding: 20px;
+  text-align: center;
+}
+#menu-section h1 {
+  color: #4b2e2e;
+  margin-bottom: 30px;
+}
+.bioma-btn {
+  display: inline-block;
+  margin: 10px;
+  padding: 15px 25px;
+  background-color: #d6336c;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 18px;
+  cursor: pointer;
+  text-decoration: none;
+}
+.bioma-btn:hover {
+  background-color: #b02553;
+}
+
+/* ==== Estilos da cerejeira ==== */
+#cerejeira-section {
+  background-color: #fff0f5;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #4b2e2e;
+  text-align: center;
+  padding: 30px;
+  position: relative;
+  overflow-x: hidden;
+}
+#cerejeira-section h1 {
+  font-size: 2.5em;
+  color: #d6336c;
+  margin-bottom: 10px;
+}
+#cerejeira-section p {
+  font-size: 1.2em;
+  max-width: 600px;
+  margin: 0 auto 30px;
+  line-height: 1.6;
+}
+.imagem {
+  margin-top: 20px;
+}
+.imagem img {
+  width: 90%;
+  max-width: 500px;
+  border-radius: 12px;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.2);
+}
+.tulipa {
+  position: absolute;
+  top: 50%;
+  width: 140px;
+  transform: translateY(-50%);
+  z-index: 0;
+  opacity: 0.8;
+}
+.tulipa.esquerda { left: 10px; }
+.tulipa.direita { right: 10px; }
+
+/* ==== Estilos do bioma de bétula ==== */
+#betula-section {
+  background-color: #f0fff0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #2e5d34;
+  text-align: center;
+  padding: 30px;
+}
+#betula-section h1 {
+  text-align: center;
+  font-size: 2.5em;
+  margin-bottom: 10px;
+}
+#betula-section p {
+  font-size: 1.2em;
+  max-width: 600px;
+  margin: 0 auto 30px;
+  line-height: 1.6;
+}
+
+/* Caixa surpresa */
+#caixa-surpresa {
+  position: fixed;
+  width: 100px;
+  height: 100px;
+  background: url('caixa.png') no-repeat center/cover;
+  border-radius: 10px;
+  cursor: pointer;
+  z-index: 9999;
+  display: none; /* começa escondida */
+}
+
+/* Modal de vídeo */
+#modal-video {
+  display: none;
+  position: fixed;
+  z-index: 10000;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background-color: rgba(0,0,0,0.8);
+}
+.modal-conteudo {
+  background: white;
+  margin: 10% auto;
+  padding: 20px;
+  max-width: 600px;
+  border-radius: 15px;
+  text-align: center;
+}
+.modal-conteudo video {
+  width: 100%;
+  border-radius: 10px;
+}
+#fechar-modal {
+  float: right;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .tulipa { display: none; }
+  #cerejeira-section h1 { font-size: 1.8em; }
+  #cerejeira-section p { font-size: 1em; padding: 0 10px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ==== Login ==== -->
+<section id="login-section">
+  <div class="side-image left">
+    <img src="olhos-pb.png" alt="Antes">
+    <div class="caption">Antes de você, minha vida era como um mundo sem cor...</div>
+  </div>
+  <div class="login-container">
+    <h2>🌸 Bem-vinda 🌸</h2>
+    <input type="text" id="username" placeholder="Usuário">
+    <input type="password" id="password" placeholder="Senha">
+    <button onclick="login()">Entrar</button>
+    <p class="error" id="error"></p>
+  </div>
+  <div class="side-image right">
+    <img src="olhos-colorido.png" alt="Depois">
+    <div class="caption">Mas então você chegou... e tudo se iluminou.</div>
+  </div>
+</section>
+
+<!-- ==== Menu ==== -->
+<section id="menu-section" style="display:none;">
+  <h1>🌍 Escolha um bioma 🌍</h1>
+  <button class="bioma-btn" onclick="irParaCerejeira()">🌸 Bioma de Cerejeira</button>
+  <button class="bioma-btn" onclick="irParaBetula()">🌳 Bioma de Bétula</button>
+  <button class="bioma-btn" disabled>🌲 Floresta</button>
+  <button class="bioma-btn" disabled>🏜️ Deserto</button>
+  <button class="bioma-btn" disabled>🌊 Oceano</button>
+</section>
+
+<!-- ==== Cerejeira ==== -->
+<section id="cerejeira-section" style="display:none;">
+  <img src="Tulipa.png" alt="Tulipa Esquerda" class="tulipa esquerda">
+  <img src="Tulipa.png" alt="Tulipa Direita" class="tulipa direita">
+  <h1>🌸 Cherry Blossom Love – Capítulo 1: O Começo Rosa 🌸</h1>
+  <p>
+    Na calma do pôr do sol, entre pétalas flutuantes e um céu cor de sonho,
+    foi nesse bioma de cerejeira que tiramos nossa primeira foto juntos no mundo do Minecraft.
+  </p>
+  <p>
+    Talvez tenha sido só um clique no jogo… mas pra mim, foi como se o tempo parasse.
+    Era só a gente dois. Ali, no meio de pixels e folhas rosas, nasceu uma lembrança que nunca vou querer esquecer.
+  </p>
+  <p>
+    Porque mesmo num mundo feito de blocos… o que construo com você é real.
+  </p>
+  <div class="imagem">
+    <img src="imagem-bioma-cerejeira.jpg" alt="Foto no bioma de cerejeira no pôr do sol">
+  </div>
+  <button class="bioma-btn" onclick="voltarMenu()">⬅ Voltar ao Menu</button>
+</section>
+
+<!-- ==== Bétula ==== -->
+<section id="betula-section" style="display:none;">
+  <h1>🌳 Encanto da Floresta de Bétulas 🌳</h1>
+  <p>
+    Entre troncos brancos e folhas verdes claras, a floresta de bétulas é um
+    lugar calmo e cheio de vida no Minecraft. Aqui, o vento sopra suave,
+    trazendo tranquilidade a cada passo.
+  </p>
+  <p>
+    É um cenário perfeito para caminhar juntos e criar novas memórias,
+    cercados pela natureza.
+  </p>
+  <div class="imagem">
+    <img src="imagem-bioma-betula.jpg" alt="Foto no bioma de bétula">
+  </div>
+  <button class="bioma-btn" onclick="voltarMenuBetula()">⬅ Voltar ao Menu</button>
+</section>
+
+<!-- ==== Caixa Surpresa ==== -->
+<div id="caixa-surpresa">
+</div>
+
+
+<!-- Modal para vídeo -->
+<div id="modal-video">
+  <div class="modal-conteudo">
+    <span id="fechar-modal">&times;</span>
+    <video controls>
+      <source src="meu-video.mp4" type="video/mp4">
+      Seu navegador não suporta vídeos.
+    </video>
+  </div>
+</div>
+
+<script>
+function irParaMenu() {
+  document.getElementById("login-section").style.display = "none";
+  document.getElementById("menu-section").style.display = "block";
+  document.getElementById("cerejeira-section").style.display = "none";
+  document.getElementById("betula-section").style.display = "none";
+}
+function irParaCerejeira() {
+  document.getElementById("menu-section").style.display = "none";
+  document.getElementById("cerejeira-section").style.display = "block";
+}
+function voltarMenu() {
+  document.getElementById("cerejeira-section").style.display = "none";
+  document.getElementById("menu-section").style.display = "block";
+}
+function irParaBetula() {
+  document.getElementById("menu-section").style.display = "none";
+  document.getElementById("betula-section").style.display = "block";
+}
+function voltarMenuBetula() {
+  document.getElementById("betula-section").style.display = "none";
+  document.getElementById("menu-section").style.display = "block";
+}
+function login() {
+  const user = document.getElementById("username").value;
+  const pass = document.getElementById("password").value;
+  const error = document.getElementById("error");
+  if (user === "Princesa Leticia" && pass === "teamokaio") {
+    localStorage.setItem("logado", "sim");
+    irParaMenu();
+  } else {
+    error.textContent = "Usuário ou senha incorretos!";
+  }
+}
+function irParaBetula() {
+  document.getElementById("menu-section").style.display = "none";
+  document.getElementById("betula-section").style.display = "block";
+  document.getElementById("caixa-surpresa").style.display = "block"; // Mostra a caixa
+  posicionarCaixa();
+}
+
+function voltarMenuBetula() {
+  document.getElementById("betula-section").style.display = "none";
+  document.getElementById("menu-section").style.display = "block";
+  document.getElementById("caixa-surpresa").style.display = "none"; // Esconde a caixa
+}
+
+// ==== Caixa surpresa em posição aleatória sem ficar no topo ====
+function posicionarCaixa() {
+  const caixa = document.getElementById("caixa-surpresa");
+
+  // Área segura (evita topo/menu/login)
+  const alturaSegura = window.innerHeight - 100;
+  const larguraSegura = window.innerWidth - 150;
+
+  // Gera coordenadas aleatórias dentro da área segura
+  const x = Math.random() * larguraSegura;
+  const y = 100 + Math.random() * (alturaSegura - 50);
+
+  caixa.style.left = x + "px";
+  caixa.style.top = y + "px";
+}
+
+// Muda a posição a cada 3 segundos
+setInterval(posicionarCaixa, 3000);
+posicionarCaixa();
+
+// Abrir modal ao clicar na caixa
+document.getElementById("caixa-surpresa").onclick = function() {
+  document.getElementById("modal-video").style.display = "block";
+}
+
+// Fechar modal
+document.getElementById("fechar-modal").onclick = function() {
+  document.getElementById("modal-video").style.display = "none";
+}
+window.onclick = function(event) {
+  if (event.target == document.getElementById("modal-video")) {
+    document.getElementById("modal-video").style.display = "none";
+  }
+}
+</script>
+
+</body>
+</html>
